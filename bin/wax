@@ -34,7 +34,7 @@ if (version_compare(PHP_VERSION, '8.0') < 0) {
 //include $_composer_autoload_path ?? getAutoload($argv);
 include getAutoload($argv);
 #include __DIR__ . '/../scss.inc.php';
-use Waxedphp\Waxedphp\Php\Dependency;
+use Waxedphp\Waxedphpdev\Php\DependencyDev as Dependency;
 use Waxedphp\Waxedphp\Php\Config;
 use Waxedphp\Waxedphpdev\Php\Builders\Webpack;
 use Waxedphp\Waxedphpdev\Php\Builders\Templater;

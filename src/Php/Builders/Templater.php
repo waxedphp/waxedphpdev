@@ -32,7 +32,7 @@ npm install --save-dev terser
 
   private function ensureAsciiWord(mixed $value): string {
       if (!is_string($value) || preg_match('/\A[a-zA-Z0-9]+\z/', $value) !== 1) {
-          throw new InvalidArgumentException('Expected a single word containing only a-z, A-Z, 0-9.');
+          throw new \Exception('Expected a single word containing only a-z, A-Z, 0-9.');
       }
 
       return $value;
