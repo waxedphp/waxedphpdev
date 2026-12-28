@@ -21,10 +21,10 @@ npm install --save-dev terser
     $cfg = $this->config->getConfig();
     $skindir = $cfg['design_path'] . $skin;
     if (!is_dir($skindir)) die();
-    $script = $cfg['vendor_path'] . '/waxedphp/waxedphp/pkg/templaters/mark2/precompile.js';
+    $script = $cfg['vendor_path'] . '/waxedphp/waxedphpdev/pkg/templaters/mark2/precompile.js';
     if (!is_file($script)) die();
     if (!is_executable($script)) die();
-    $cmd = $script . ' -m "' . $skindir . '"';
+    $cmd = $script . ' -m ' . escapeshellarg($skindir) . ' ';
     echo $cmd;
     exec($cmd, $re);
     print_r($re);

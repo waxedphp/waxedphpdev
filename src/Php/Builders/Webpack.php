@@ -23,6 +23,10 @@ npm install @babel/preset-env --save-dev
     $this->config = new Config();
   }
 
+  public function dontMinimize() {
+    $this->minimize = false;
+  }
+
   public function allowBuild(string $usage) {
     $cfg = $this->config->getConfig();
     $assets = $cfg['writable_path'];
@@ -61,8 +65,8 @@ npm install @babel/preset-env --save-dev
     $cmd.= '--progress ';
     $cmd.= '--config "' . $this->makeConfig() . '" ';
     $cmd.= '--entry-reset ';
-    $cmd.= '--entry "' . $assets . '/' . $usage . '/loader.js" ';
-    $cmd.= '--output-path="' . $assets . '/' . $usage . '/" ';
+    $cmd.= '--entry ' . escapeshellarg($assets . '/' . $usage . '/loader.js') . ' ';
+    $cmd.= '--output-path=' . escapeshellarg($assets . '/' . $usage . '/') . ' ';
     $re = [];
     exec($cmd, $re);
     $ldr = $assets . '/' . $usage . '/loader.js';

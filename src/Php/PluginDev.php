@@ -194,7 +194,7 @@ class PluginDev extends Plugin {
     if (!$this->writablePath) throw new \Exception('Writable path is not set.');
     $path = $this->writablePath . '/' . implode('-', $this->_uses_);
     $output = [];$result_code = null;
-    exec('bash "' . $path . '/build.sh"', $output, $result_code);
+    exec('bash ' . escapeshellarg($path . '/build.sh'), $output, $result_code);
     $output[] = 'result:' . $result_code;
     return $output;
   }

@@ -63,8 +63,8 @@ npm install --save-exact --save-dev esbuild
 
       $cmd .= 'npx esbuild ';
 
-      $cmd.= '--bundle "' . $assets . '/' . $usage . '/loader.js" ';
-      $cmd.= '--outfile="' . $assets . '/' . $usage . '/main.js" ';
+      $cmd.= '--bundle ' . escapeshellarg($assets . '/' . $usage . '/loader.js') . ' ';
+      $cmd.= '--outfile=' . escapeshellarg($assets . '/' . $usage . '/main.js') . ' ';
 
 
       //$cmd.= '--minify ';
