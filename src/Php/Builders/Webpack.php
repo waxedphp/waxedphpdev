@@ -32,7 +32,7 @@ npm install @babel/preset-env --save-dev
     $assets = $cfg['writable_path'];
     if (!is_dir($assets)) mkdir($assets);
     if (!is_dir($assets . '/' . $usage)) mkdir($assets . '/' . $usage);
-    chmod($assets . '/' . $usage, 0777);
+    chmod($assets . '/' . $usage, 0755);
   }
 
   public function build(string $usage) {
@@ -63,7 +63,7 @@ npm install @babel/preset-env --save-dev
 
     $cmd = 'npx webpack ';
     $cmd.= '--progress ';
-    $cmd.= '--config "' . $this->makeConfig() . '" ';
+    $cmd.= '--config ' . escapeshellarg($this->makeConfig()) . ' ';
     $cmd.= '--entry-reset ';
     $cmd.= '--entry ' . escapeshellarg($assets . '/' . $usage . '/loader.js') . ' ';
     $cmd.= '--output-path=' . escapeshellarg($assets . '/' . $usage . '/') . ' ';
@@ -89,7 +89,7 @@ npm install @babel/preset-env --save-dev
     $s.= "  mode: 'production',\n";
     $s.= "  resolve: {\n";
     //$s.= "    modules: [path.resolve(__dirname, '../node_modules'), 'node_modules']\n";
-    $s.= "    modules: ['" . $cfg['nodejs_path'] . "', 'node_modules']\n";
+    $s.= "    modules: " . json_encode([$cfg['nodejs_path'], 'node_modules']) . "\n";
     $s.= "  },\n";
 
     $s.= "  output: {\n";

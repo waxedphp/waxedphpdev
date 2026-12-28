@@ -127,29 +127,6 @@ class PluginDev extends Plugin {
     return false;
   }
 
-  /**
-  * _prepare_build
-  *
-  * @return void
-
-  protected function _prepare_build(): void {
-    if (!$this->writablePath) throw new \Exception('Writable path is not set.');
-    $plug = implode('-', $this->_uses_);
-    $path = $this->writablePath . '/' . $plug;
-    if ((!is_dir($path))||(!is_writable($path))) return;
-
-    $s = ''."\n";
-    foreach ($this->_uses_ as $pkg) {
-      $s .= 'import "' . $this->getRelativePath($path,$this->dependencies[$pkg]->getPath()) . 'loader.js"'."\n";
-      //$s .= 'import "' . $this->getRelativePath($path,$this->packagePath) . '/' . $pkg . '/loader.js"'."\n";
-    }
-    $s .= ''."\n";
-    file_put_contents($path.'/loader.js', $s);
-    chmod($path.'/loader.js', 0666);
-
-  }
-  */
-
   public function prepare_build(): void {
     if (!$this->writablePath) throw new \Exception('Writable path is not set.');
     $plug = implode('-', $this->_uses_);

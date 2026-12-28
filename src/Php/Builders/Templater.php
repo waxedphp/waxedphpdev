@@ -24,7 +24,7 @@ npm install --save-dev terser
     $script = $cfg['vendor_path'] . '/waxedphp/waxedphpdev/pkg/templaters/mark2/precompile.js';
     if (!is_file($script)) die();
     if (!is_executable($script)) die();
-    $cmd = $script . ' -m ' . escapeshellarg($skindir) . ' ';
+    $cmd = escapeshellarg($script) . ' -m ' . escapeshellarg($skindir) . ' ';
     echo $cmd;
     exec($cmd, $re);
     print_r($re);

@@ -31,7 +31,7 @@ npm install --save-exact --save-dev esbuild
     $assets = $cfg['writable_path'];
     if (!is_dir($assets)) mkdir($assets);
     if (!is_dir($assets . '/' . $usage)) mkdir($assets . '/' . $usage);
-    chmod($assets . '/' . $usage, 0777);
+    chmod($assets . '/' . $usage, 0755);
   }
 
   public function build(string $usage) {
@@ -44,7 +44,7 @@ npm install --save-exact --save-dev esbuild
     if (!is_dir($assets . '/' . $usage)) mkdir($assets . '/' . $usage);
 
 
-    $cmd = 'NODE_PATH="' . $cfg['nodejs_path'] . '" ';
+    $cmd = 'NODE_PATH=' . escapeshellarg($cfg['nodejs_path']) . ' ';
 
     if (6==6) {
       $outdir = $assets . '/' . $usage;
@@ -148,7 +148,7 @@ npm install --save-exact --save-dev esbuild
     }
 
     $s.= "],\n";
-    $s.= "nodePaths: ['" . $cfg['nodejs_path'] . "'],\n";
+    $s.= "nodePaths: " . json_encode([$cfg['nodejs_path']]) . ",\n";
     /*
     $s.= "target: [\n";
     $s.= "  'chrome58',\n";
@@ -190,7 +190,7 @@ npm install --save-exact --save-dev esbuild
 
     $s.= "\n";
     file_put_contents($f, $s);
-    chmod($f, 0777);
+    chmod($f, 0755);
     return $f;
   }
 
@@ -214,7 +214,7 @@ npm install --save-exact --save-dev esbuild
     $s.= "\n";
     $s.= "globalThis._ = require('lodash');\n";
     file_put_contents($fname, $s);
-    chmod($fname, 0777);
+    chmod($fname, 0755);
     return $fname;
   }
 
