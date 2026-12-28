@@ -4,6 +4,12 @@ namespace Waxedphp\Waxedphpdev\Php\Builders;
 use Waxedphp\Waxedphp\Php\Config;
 use Waxedphp\Waxedphp\Waxed;
 
+/**
+ * This is experimental so far. Please use Webpack for production.
+ *
+ */
+
+
 class Esbuild {
 
 /*
@@ -75,7 +81,7 @@ npm install --save-exact --save-dev esbuild
       $cmd.= '--loader:.woff2=binary ';
       $cmd.= '--platform=browser ';
       $cmd.= '--reserve-props=$,window.$,jQuery ';
-      $cmd.= '--target=firefox57 ';//chrome58,firefox57,safari11,edge16
+      //$cmd.= '--target=firefox57 ';//chrome58,firefox57,safari11,edge16
     }
     $re = [];
     exec($cmd, $re);
@@ -143,6 +149,7 @@ npm install --save-exact --save-dev esbuild
 
     $s.= "],\n";
     $s.= "nodePaths: ['" . $cfg['nodejs_path'] . "'],\n";
+    /*
     $s.= "target: [\n";
     $s.= "  'chrome58',\n";
     $s.= "  'firefox57',\n";
@@ -150,13 +157,15 @@ npm install --save-exact --save-dev esbuild
     $s.= "  'safari11',\n";
     $s.= "  'opera38'\n";
     $s.= "],\n";
+    */
     $s.= "bundle: true,\n";
     $s.= "keepNames: true,\n";
     $s.= "platform: 'browser',\n";
     $s.= "loader: {\n";
-    $s.= "  '.woff2': 'binary',\n";
-    $s.= "  '.png': 'binary',\n";
-    $s.= "  '.svg': 'text'\n";
+    $s.= "  '.woff2': 'file',\n";
+    $s.= "  '.png': 'file',\n";
+    $s.= "  '.svg': 'text',\n";
+    $s.= "  '.gif': 'file'\n";
     $s.= "},\n";
 
 

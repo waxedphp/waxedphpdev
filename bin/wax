@@ -37,6 +37,7 @@ include getAutoload($argv);
 use Waxedphp\Waxedphpdev\Php\DependencyDev as Dependency;
 use Waxedphp\Waxedphp\Php\Config;
 use Waxedphp\Waxedphpdev\Php\Builders\Webpack;
+use Waxedphp\Waxedphpdev\Php\Builders\Esbuild;
 use Waxedphp\Waxedphpdev\Php\Builders\Templater;
 
 
@@ -84,6 +85,8 @@ for ($i = 1; $i < $argc; $i++) {
   --reset => reset list of assets to compile
   --compile => compile production assets using webpack (works only in development mode!)
   --compile=12 => compile only one production asset from list.
+  --compilees => compile production assets using esbuild (experimental)
+  --compilees=12 => compile only one production asset from list, using esbuild (experimental).
   --templates=SKIN => compiles templates in SKIN folder for using them with mark2js
   --clear => clears unused production assets
   --chunked => switches to chunked mode (see documentation)
@@ -189,6 +192,26 @@ for ($i = 1; $i < $argc; $i++) {
         $webpack->build($b[$n]);
         continue;
     }
+
+    if ($argv[$i] === '--compilees') {
+        $a = $cfg->getAllUses();
+        print_r($a);
+        $webpack = new Esbuild();
+        foreach ($a as $usage) {
+          $webpack->build($usage);
+        }
+        continue;
+    }
+    if (strpos($argv[$i],'--compilees=')===0) {
+        $a = explode('=', $argv[$i]);
+        $n = intval($a[1]);
+        $b = $cfg->getAllUses();
+        print_r($b[$n]);
+        $webpack = new Esbuild();
+        $webpack->build($b[$n]);
+        continue;
+    }
+
     if (strpos($argv[$i],'--templates')===0) {
         $a = explode('=', $argv[$i]);
         $templateCompiler = new Templater();
