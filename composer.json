@@ -1,6 +1,6 @@
 {
     "name": "waxedphp/waxedphpdev",
-    "version": "0.3.24",
+    "version": "0.3.25",
     "description": "Development package for Waxedphp, allows to compile scripts and templates for production.",
     "type": "library",
     "license": "MIT",
@@ -15,7 +15,7 @@
         }
     ],
     "require": {
-      "waxedphp/waxedphp":"^0.3.23",
+      "waxedphp/waxedphp":"^0.3.24",
       "matthiasmullie/minify":"^1.3.1",
       "mustache/mustache": "^3"
     },
