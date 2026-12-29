@@ -1,7 +1,7 @@
 {
     "name": "waxedphp/waxedphpdev",
-    "version": "0.3.23",
-    "description": "Advanced views with mustache.",
+    "version": "0.3.24",
+    "description": "Development package for Waxedphp, allows to compile scripts and templates for production.",
     "type": "library",
     "license": "MIT",
     "autoload": {
