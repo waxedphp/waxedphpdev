@@ -1,5 +1,5 @@
 #!/bin/bash
-npm pkg set dependencies.jquery='npm:jquery@^3.8.0'
+npm pkg set dependencies.jquery='npm:jquery@3.8.0'
 npm pkg set dependencies.jquery4='npm:jquery@^4.1.0'
 npm install
 #npm install jquery@3.8.0

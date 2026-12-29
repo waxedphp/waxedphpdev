@@ -57,11 +57,11 @@ npm install --save-exact --save-dev esbuild
       ];
 
 
-      $cmd .= 'node ' . $this->makeConfig(
+      $cmd .= 'node ' . escapeshellarg($this->makeConfig(
         $entryPoints,
         $outdir,
         $cfg
-      );
+      ));
 
     } else {
 
