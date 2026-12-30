@@ -99,6 +99,8 @@ for ($i = 1; $i < $argc; $i++) {
   --assets-path=/var/www/waxedphp.zde/public/assets/ => sets filesystem path to assets in production mode
   --vocab-path=../app/Language/ => sets filesystem path to language files
   --engine=mark2 => sets mustache interpreter
+  --cspScriptNonce={csp-script-nonce} => sets placeholder for CSP script nonce
+  --cspStyleNonce={csp-style-nonce} => sets placeholder for CSP style nonce
 
       ";
       continue;
@@ -283,6 +285,17 @@ for ($i = 1; $i < $argc; $i++) {
         echo "File " . $d . '/uses.json' . " not found.\n";
       }
 
+    };
+
+    if (strpos($argv[$i],'--cspScriptNonce=')===0) {
+      $a = explode('=', $argv[$i]);
+      $cfg->setConfig(['cspScriptNonce' => $a[1]]);
+      continue;
+    };
+    if (strpos($argv[$i],'--cspStyleNonce=')===0) {
+      $a = explode('=', $argv[$i]);
+      $cfg->setConfig(['cspStyleNonce' => $a[1]]);
+      continue;
     };
 
 }
