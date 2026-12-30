@@ -385,7 +385,9 @@ class PluginDev extends Plugin {
         $s.='.js';
         if ($this->_nocache()) {
           $s.='?d='.date('YmdHis');
-        }
+        } else if ($this->forceReload) {
+          $s.='?f=' . urlencode($this->forceReload);
+        };
         $s.='" ></script>';
         return $s;
       case 'html-include':
@@ -412,7 +414,9 @@ class PluginDev extends Plugin {
         //$s .= $this->base->design->getStyleQuery();
         if ($this->_nocache()) {
           $s .= '&d='.date('YmdHis');
-        }
+        } else if ($this->forceReload) {
+          $s.='&f=' . urlencode($this->forceReload);
+        };
         $s .= '" />';
         return $s;
       case 'html-include':
