@@ -1,6 +1,6 @@
 {
     "name": "waxedphp/waxedphpdev",
-    "version": "0.3.26",
+    "version": "0.3.27",
     "description": "Development package for Waxedphp, allows to compile scripts and templates for production.",
     "type": "library",
     "license": "MIT",
