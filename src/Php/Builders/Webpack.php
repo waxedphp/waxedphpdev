@@ -128,6 +128,17 @@ npm install @babel/preset-env --save-dev
     $s.= "        }]\n";
     $s.= "      },\n";
 
+    // beercss asks for its own address (import.meta.url), and webpack would write
+    // the full path from your computer into the public file
+    $s.= "      {\n";
+    $s.= '        test: /[\\\\\/]beercss[\\\\\/]dist[\\\\\/].*\.js$/,'."\n";
+    $s.= "        loader: 'string-replace-loader',\n";
+    $s.= "        options: {\n";
+    $s.= "          search: /import\\.meta\\.url/g,\n";
+    $s.= "          replace: '\"https://beercss.invalid/beer.min.js\"',\n";
+    $s.= "        },\n";
+    $s.= "      },\n";
+
     $s.= "      {\n";
     $s.= "        test: /\.woff2$/,\n";
     $s.= "        type: 'asset/resource',\n";

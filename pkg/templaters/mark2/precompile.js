@@ -152,7 +152,7 @@ for (const entry of fs.readdirSync(srcDir, { withFileTypes: true })) {
   }
 
   try {
-    const tpl = fs.readFileSync(file, 'utf8');
+    const tpl = fs.readFileSync(file, 'utf8').replace(/<!--[\s\S]*?-->/g, '');
     let js =
       'window.MarkTemplates = window.MarkTemplates || {};\n' +
       'window.MarkTemplates[' + JSON.stringify(name) + '] = function () {' + Mark.compile(tpl) + '};\n';
